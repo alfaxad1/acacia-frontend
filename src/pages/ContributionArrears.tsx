@@ -89,9 +89,8 @@ const ContributionArrears = () => {
 
       if (res === "COMPLETED") {
         eventSource.close();
-        toast.success("Fine Paid Successfully!", { id: toastId });
+        toast.success("Arrear Paid Successfully!", { id: toastId });
         setSelectedArrear(null);
-
         fetchArrears();
       } else if (res === "FAILED" || res === "CANCELLED") {
         eventSource.close();

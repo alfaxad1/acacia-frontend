@@ -73,7 +73,9 @@ export default function Transactions() {
     <div className="space-y-4 md:space-y-6 max-w-7xl mx-auto px-2 sm:px-4 md:px-0">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl md:text-2xl font-bold text-gray-900">All Transactions</h1>
+          <h1 className="text-xl md:text-2xl font-bold text-gray-900">
+            All Transactions
+          </h1>
           <p className="text-xs md:text-sm text-gray-500">
             A detailed view of all transactions across the system.
           </p>
@@ -111,30 +113,40 @@ export default function Transactions() {
               </thead>
               <tbody className="divide-y divide-gray-100">
                 {transactions.map((tx) => (
-                  <tr key={tx.uniqueId} className="hover:bg-gray-50/50 transition-colors">
+                  <tr
+                    key={tx.uniqueId}
+                    className="hover:bg-gray-50/50 transition-colors"
+                  >
                     <td className="px-6 py-4 text-gray-500">
                       {formatDate(tx.createdAt)}
                     </td>
                     <td className="px-6 py-4 font-mono text-xs">
-                      {tx.reference || "-"}
+                      {tx.reference.length > 10 ? "-" : tx.reference}
                     </td>
                     <td className="px-6 py-4 font-medium text-gray-900">
                       {tx.memberName || "System"}
                     </td>
-                    <td className="px-6 py-4 text-gray-600 truncate max-w-[200px]" title={tx.description}>
+                    <td
+                      className="px-6 py-4 text-gray-600 truncate max-w-[200px]"
+                      title={tx.description}
+                    >
                       {tx.description || "-"}
                     </td>
                     <td className="px-6 py-4 text-gray-600">
                       {tx.category?.replace("_", " ")}
                     </td>
                     <td className="px-6 py-4">
-                      <span className={`inline-flex px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(tx.status)}`}>
+                      <span
+                        className={`inline-flex px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(tx.status)}`}
+                      >
                         {tx.status}
                       </span>
                     </td>
-                    <td className={`px-6 py-4 font-semibold text-right ${tx.category === 'TRANSFER' ? 'text-red-600' : 'text-emerald-600'}`}>
+                    <td
+                      className={`px-6 py-4 font-semibold text-right ${tx.category === "TRANSFER" ? "text-red-600" : "text-emerald-600"}`}
+                    >
                       {formatCurrency(tx.amount)}
-                      {tx.category === 'TRANSFER' && tx.fee ? (
+                      {tx.category === "TRANSFER" && tx.fee ? (
                         <div className="text-xs text-gray-500 font-normal mt-0.5">
                           Fee: {formatCurrency(tx.fee)}
                         </div>
