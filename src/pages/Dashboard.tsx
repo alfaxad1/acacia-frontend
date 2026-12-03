@@ -83,7 +83,7 @@ export function Dashboard() {
 
         {/* Top Actions */}
         <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
-          {/* <button
+          <button
             onClick={() => {
               setIsTopUpModalOpen(true);
             }}
@@ -91,7 +91,7 @@ export function Dashboard() {
           >
             <Wallet size={16} />
             Top Up Account
-          </button> */}
+          </button>
 
           <div className="flex bg-gray-100 p-1 rounded-xl w-full sm:w-fit">
             {(["week", "month", "year"] as const).map((period) => (

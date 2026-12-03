@@ -13,7 +13,7 @@ interface TransactionSummary {
   status: string;
   createdAt: string;
   category: string;
-  reference: string;
+  reference: string | null;
   description: string;
   loanId?: number;
   memberId?: number;
@@ -120,8 +120,15 @@ export default function Transactions() {
                     <td className="px-6 py-4 text-gray-500">
                       {formatDate(tx.createdAt)}
                     </td>
-                    <td className="px-6 py-4 font-mono text-xs">
-                      {tx.reference.length > 10 ? "-" : tx.reference}
+                    <td
+                      className="px-6 py-4 font-mono text-xs"
+                      title={tx.reference ?? undefined}
+                    >
+                      {tx.reference
+                        ? tx.reference.length > 10
+                          ? `${tx.reference.slice(0, 10)}...`
+                          : tx.reference
+                        : "—"}
                     </td>
                     <td className="px-6 py-4 font-medium text-gray-900">
                       {tx.memberName || "System"}
